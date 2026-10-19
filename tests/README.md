@@ -39,12 +39,14 @@ viewport bounds, minimize/restore state, maximize/restore geometry, focus return
 project selection, clipboard success/failure, eight viewport widths in both
 themes, mobile app switching and scrolling, reduced motion, template error/retry,
 repeated close/reopen, unchanged URLs, every application launcher, Home and skip
-controls, embedded email, JavaScript-disabled behavior, and the original game.
+controls, embedded email, JavaScript-disabled behavior, and the game in both its
+window and standalone page. Game checks cover all nine round outcomes, first to
+five, replay, preserved scores after minimize, and fresh state after close.
 Tests use the existing real assets and links; external demo uptime is not tested.
 
 ## Content and window lifecycle
 
-The `template-about`, `template-projects`, `template-skills`, and `template-contact`
+The `template-about`, `template-projects`, `template-skills`, `template-contact`, and `template-game`
 elements in `index.html` hold the application's content. `interface.js` clones the
 requested template without fetching or navigating to another page. Keep their
 `.about-bio`, `.info-cards`, `.skills-grid`, `.project-card`, `.contact-grid`, and
@@ -56,3 +58,6 @@ Each window has one state record and its own `AbortController`. Minimizing keeps
 its DOM and state; closing aborts its listeners and removes it. The workspace
 observer clamps windows after resizing. On phones, only the active window is
 visible and interactive; the application launcher and Home control stay available.
+The Game buttons in the header and dock open the same managed application. Its
+controller in `script.js` is shared with `game.html`; window listeners are removed
+using the window's abort signal when it closes.

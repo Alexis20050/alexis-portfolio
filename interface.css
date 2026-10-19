@@ -19,6 +19,15 @@
 .signal-dot--active { background: var(--accent); box-shadow: 0 0 6px rgba(215, 25, 32, 0.5); }
 .interface-navigation { display: flex; gap: 16px; align-items: center; }
 .interface-navigation .theme-toggle { width: 40px; height: 40px; }
+.game-launch { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 2px; background: transparent; font-size: 12px; }
+.game-launch .app-icon { width: 22px; height: 22px; }
+.game-launch:hover { background: var(--inset); }
+.app-window--game .window-content { position: relative; padding: 0; }
+.app-window--game .game__body { padding: 28px; }
+.app-window--game .game__title { font-size: 44px; }
+.app-window--game .game__scoreboard { margin-block: 24px; }
+.app-window--game .game__over { position: absolute; }
+.app-window--game .game__over-card { padding: 28px; }
 .interface-workspace { position: relative; min-height: 0; }
 .interface-home { height: 100%; overflow: auto; padding: 28px clamp(28px, 5vw, 80px) 30px; scrollbar-width: thin; }
 .workspace-meta { display: flex; justify-content: space-between; gap: 20px; color: var(--muted); font: 10px/1.7 var(--font-mono); letter-spacing: .06em; }
@@ -253,7 +262,7 @@
   .interface-dock { display: flex; padding: 5px 10px calc(5px + env(safe-area-inset-bottom, 0px)); gap: 5px; justify-content: space-between; }
   .dock-status { display: none; }
   .dock-apps { flex: 1; gap: 3px; justify-content: space-evenly; }
-  .dock-app { width: 58px; height: 60px; font-size: 9px; }
+  .dock-app { width: clamp(44px, 13vw, 58px); height: 60px; font-size: 9px; }
   .dock-app .app-icon { width: 23px; height: 23px; }
   .dock-tools { flex-shrink: 0; }
   .home-control { flex-direction: column; justify-content: center; gap: 6px; font: 9px var(--font-mono); width: 47px; min-height: 60px; padding: 4px; }
@@ -299,7 +308,7 @@
   .workspace-intro h1 { font-size: 39px; }
   .app-tile { padding-inline: 13px; }
   .app-tile__top > span:first-child { font-size: 8px; }
-  .dock-app { width: 51px; }
+  .dock-app { width: 44px; }
   .interface-dock { padding-inline: 5px; }
   .window-content, .project-detail { padding-inline: 18px; }
 }

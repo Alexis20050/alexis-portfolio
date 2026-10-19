@@ -143,24 +143,24 @@
 /* ============================================================
    5. ROCK PAPER SCISSORS GAME (game.html)
    ============================================================ */
-(function initRPSGame() {
-  const playerScoreEl = document.getElementById('playerScore');
-  const computerScoreEl = document.getElementById('computerScore');
-  const playerEmojiEl = document.getElementById('playerEmoji');
-  const playerNameEl = document.getElementById('playerChoiceName');
-  const computerEmojiEl = document.getElementById('computerEmoji');
-  const computerNameEl = document.getElementById('computerChoiceName');
-  const playerBoxEl = document.getElementById('playerChoiceBox');
-  const computerBoxEl = document.getElementById('computerChoiceBox');
-  const roundResultEl = document.getElementById('roundResult');
-  const gameButtons = document.querySelectorAll('.game__btn');
-  const resetBtn = document.getElementById('resetGame');
-  const overlayEl = document.getElementById('gameOverOverlay');
-  const gameOverTitleEl = document.getElementById('gameOverTitle');
-  const gameOverMessageEl = document.getElementById('gameOverMessage');
-  const playAgainBtn = document.getElementById('playAgainBtn');
+function initPortfolioGame(root = document, signal) {
+  const playerScoreEl = root.querySelector('#playerScore');
+  const computerScoreEl = root.querySelector('#computerScore');
+  const playerEmojiEl = root.querySelector('#playerEmoji');
+  const playerNameEl = root.querySelector('#playerChoiceName');
+  const computerEmojiEl = root.querySelector('#computerEmoji');
+  const computerNameEl = root.querySelector('#computerChoiceName');
+  const playerBoxEl = root.querySelector('#playerChoiceBox');
+  const computerBoxEl = root.querySelector('#computerChoiceBox');
+  const roundResultEl = root.querySelector('#roundResult');
+  const gameButtons = root.querySelectorAll('.game__btn');
+  const resetBtn = root.querySelector('#resetGame');
+  const overlayEl = root.querySelector('#gameOverOverlay');
+  const gameOverTitleEl = root.querySelector('#gameOverTitle');
+  const gameOverMessageEl = root.querySelector('#gameOverMessage');
+  const playAgainBtn = root.querySelector('#playAgainBtn');
 
-  // Only run if the game elements exist (i.e., we're on game.html)
+  // Initialize the standalone game or a newly opened game window.
   const isGamePage =
     playerScoreEl && computerScoreEl && roundResultEl && gameButtons.length > 0;
 
@@ -177,7 +177,10 @@
   let computerScore = 0;
   let gameActive = true;
   let previousFocus = null;
-  const backgroundElements = [document.querySelector('.navbar'), document.querySelector('.game__card'), document.querySelector('.footer')];
+  const backgroundElements = root === document
+    ? [document.querySelector('.navbar'), document.querySelector('.game__card'), document.querySelector('.footer')]
+    : [root.querySelector('.game__body')];
+  const options = { signal };
 
   function setDialogOpen(open) {
     if (open) previousFocus = document.activeElement;
@@ -190,7 +193,7 @@
   overlayEl.addEventListener('keydown', function (event) {
     // The dialog has a single action; keep keyboard focus within it.
     if (event.key === 'Tab') { event.preventDefault(); playAgainBtn.focus(); }
-  });
+  }, options);
 
   function getRandomChoice() {
     const keys = Object.keys(CHOICES);
@@ -288,28 +291,31 @@
       if (choice && CHOICES[choice]) {
         playRound(choice);
       }
-    });
+    }, options);
   });
 
   // Reset button
   resetBtn.addEventListener('click', function () {
     resetGame('Game reset. First to 5 wins!');
-  });
+  }, options);
 
   // Play Again (from game-over overlay)
   playAgainBtn.addEventListener('click', function () {
     setDialogOpen(false);
     resetGame('Choose your move to start!');
-  });
+  }, options);
 
   // Close game-over overlay on Escape
-  document.addEventListener('keydown', function (event) {
+  root.addEventListener('keydown', function (event) {
     if (event.key === 'Escape' && overlayEl.classList.contains('show')) {
+      event.preventDefault();
+      event.stopPropagation();
       setDialogOpen(false);
       resetGame('Choose your move to start!');
     }
-  });
-})();
+  }, options);
+}
+initPortfolioGame();
 
 /* ============================================================
    6. THEME MANAGER — Dark/Light toggle with persistence

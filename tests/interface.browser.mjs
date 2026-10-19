@@ -98,6 +98,35 @@ try {
     check(await evaluate(`document.querySelectorAll('[data-app="${launcher.app}"]').length === 1 && document.querySelector('.app-window.is-active').dataset.app === '${launcher.app}' && location.href === ${JSON.stringify(homepage)} && document.querySelector('#interfaceHome').scrollTop === ${homeScroll}`), `${launcher.selector} opens its existing window without navigation or section scrolling`);
   }
   check(await evaluate("Array.from(document.querySelectorAll('[data-open-app]')).every(button=>button.tagName==='BUTTON' && !button.hasAttribute('href'))"), 'Internal launchers have no fallback routes, including modified/middle clicks');
+  await click('.game-launch');
+  await until("Boolean(document.querySelector('[data-app=game] .game__btn'))");
+  check(await evaluate("document.querySelectorAll('[data-app=game]').length===1 && document.querySelector('.app-window.is-active').dataset.app==='game'"), 'Header Game button restores the same game opened from the dock');
+  for (let player=0; player<3; player++) {
+    for (let computer=0; computer<3; computer++) {
+      const choices=['rock','paper','scissors'];
+      await evaluate(`document.querySelector('[data-app=game] #resetGame').click(); Math.random=()=>${(computer+.1)/3}; document.querySelector('[data-app=game] [data-choice=${choices[player]}]').click()`);
+      const result=await evaluate("({p:+document.querySelector('[data-app=game] #playerScore').textContent,c:+document.querySelector('[data-app=game] #computerScore').textContent})");
+      const win=(player+2)%3===computer;
+      check(result.p===Number(player!==computer && win) && result.c===Number(player!==computer && !win), `Window game: ${choices[player]} against ${choices[computer]}`);
+    }
+  }
+  await evaluate("document.querySelector('[data-app=game] #resetGame').click(); Math.random=()=>.9; document.querySelector('[data-app=game] [data-choice=rock]').click()");
+  await action('game','minimize');
+  await open('game');
+  check(await evaluate("document.querySelector('[data-app=game] #playerScore').textContent==='1'"), 'Game score survives minimize and restore');
+  for (const winner of ['player','computer']) {
+    await evaluate(`document.querySelector('[data-app=game] #resetGame').click(); Math.random=()=>${winner==='player'?'.9':'.4'}; for(let i=0;i<5;i++)document.querySelector('[data-app=game] [data-choice=rock]').click()`);
+    check(await evaluate("document.querySelector('[data-app=game] .game__over').classList.contains('show') && document.activeElement.id==='playAgainBtn'"), `${winner} reaches five in the window`);
+    await key('Escape');
+    check(await evaluate("Boolean(document.querySelector('[data-app=game]')) && !document.querySelector('[data-app=game] .game__over').classList.contains('show') && document.querySelector('[data-app=game] #playerScore').textContent==='0'"), 'Escape resets the result without closing the game window');
+  }
+  await action('game','close');
+  await until("!document.querySelector('[data-app=game]')");
+  await open('game');
+  await evaluate("Math.random=()=>.9; document.querySelector('[data-app=game] [data-choice=rock]').click()");
+  check(await evaluate("document.querySelector('[data-app=game] #playerScore').textContent==='1'"), 'Reopening the game starts fresh without duplicated round handlers');
+  await action('game','close');
+  await until("!document.querySelector('[data-app=game]')");
   await click('.nav-logo');
   check(await evaluate("Array.from(document.querySelectorAll('.app-window')).every(win=>win.hidden) && document.activeElement.classList.contains('app-tile')"), 'Brand returns home without reloading');
   await click('.skip-link');
@@ -168,7 +197,7 @@ try {
     await size(width, 844);
     for (const theme of ['light', 'dark']) {
       await evaluate(`document.documentElement.dataset.theme='${theme}'`);
-      for (const app of ['about', 'projects', 'skills', 'contact']) {
+      for (const app of ['about', 'projects', 'skills', 'contact', 'game']) {
         await open(app);
         const geometry = await evaluate(`(() => {
           const w=document.querySelector('[data-app=${app}]'), r=w.getBoundingClientRect(), a=document.querySelector('#windowLayer').getBoundingClientRect();

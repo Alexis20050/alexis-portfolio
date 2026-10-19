@@ -10,7 +10,8 @@
     about: { number: '001', name: 'About', width: 760, height: 600, anchor: 'profile' },
     projects: { number: '002', name: 'Projects', width: 1000, height: 650, anchor: 'projects' },
     skills: { number: '003', name: 'Skills', width: 590, height: 610, anchor: 'toolkit' },
-    contact: { number: '004', name: 'Contact', width: 580, height: 510, anchor: 'contact' }
+    contact: { number: '004', name: 'Contact', width: 580, height: 510, anchor: 'contact' },
+    game: { number: '005', name: 'Game', width: 620, height: 720 }
   };
   const mobile = window.matchMedia('(max-width: 700px)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -221,6 +222,10 @@
           content.append(copy(source, '.skills-grid'));
         } else if (win.id === 'projects') {
           this.populateProjects(win, source, content);
+        } else if (win.id === 'game') {
+          // Reuse the original game and dispose its handlers when this window closes.
+          content.append(source.cloneNode(true));
+          initPortfolioGame(content, win.abort.signal);
         } else if (win.id === 'contact') {
           content.append(copy(source, '.contact-grid'), copy(source, '.contact-links'));
           const github = source.querySelector('.contact-links a[href*="github.com"]');
