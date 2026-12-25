@@ -47,11 +47,9 @@ h2 { font-size: clamp(2.25rem, 4.8vw, 4.5rem); }
 .section__eyebrow, .micro-label { font: 11px/1.6 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
 .section__eyebrow { margin-bottom: 24px; }
 .signal-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
-.dot-text { font-weight: 600; }
-@supports (background-clip: text) or (-webkit-background-clip: text) {
-  .dot-text { background: radial-gradient(circle, currentColor 1.1px, transparent 1.35px) 0 0 / 3.2px 3.2px; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-}
-.font-dot { font-family: var(--font-dot); letter-spacing: .04em; }
+.dot-text { font-weight: 500; }
+.dot-text.font-dot { font-family: var(--font-dot); font-weight: 400; letter-spacing: .02em; }
+.font-dot { font-family: var(--font-dot); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
 /* Navigation */
 .navbar { position: sticky; top: 0; z-index: 100; background: var(--bg); border-bottom: 1px solid var(--line); height: var(--nav-height); }
 .navbar__inner { display: flex; height: 100%; align-items: center; gap: 32px; }
@@ -146,7 +144,50 @@ h2 { font-size: clamp(2.25rem, 4.8vw, 4.5rem); }
 .about-bio__lead strong { font-weight: 500; }
 .about-bio__text .cta-btns { margin-top: 26px; }
 .about-bio__img-wrap { align-self: start; }
-.about-bio__img { width: 100%; aspect-ratio: 1; filter: grayscale(1); }
+.about-photo-frame {
+  position: relative;
+  padding: 3px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--line);
+}
+.about-photo-frame::before {
+  content: '';
+  position: absolute;
+  inset: -60%;
+  z-index: 0;
+  pointer-events: none;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 210deg,
+    var(--text) 265deg,
+    var(--accent) 320deg,
+    var(--accent) 345deg,
+    transparent 360deg
+  );
+  animation: photo-border-orbit 4.5s linear infinite;
+}
+.about-photo-frame:hover::before {
+  animation-duration: 2.2s;
+}
+.about-bio__img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 15px;
+  background: var(--surface);
+  filter: grayscale(1);
+  transition: filter 280ms ease;
+}
+.about-photo-frame:hover .about-bio__img {
+  filter: grayscale(0);
+}
+@keyframes photo-border-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
 .about-photo-caption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font: 11px var(--font-mono); padding-top: 17px; }
 .about-photo-caption span { color: var(--muted); }
 .info-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 35px; margin-top: 55px; }

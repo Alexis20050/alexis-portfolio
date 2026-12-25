@@ -232,11 +232,16 @@ function initPortfolioGame(root = document, signal) {
     if (result === 'win') {
       playerScore += 1;
       roundResultEl.textContent = 'You win this round!';
+      window.NothingAudio?.score();
+      window.GlyphMatrix?.pulse('score', 'RPS // ROUND WON');
     } else if (result === 'lose') {
       computerScore += 1;
       roundResultEl.textContent = 'Computer wins this round!';
+      window.NothingAudio?.error();
+      window.GlyphMatrix?.pulse('over', 'RPS // CPU POINT');
     } else {
       roundResultEl.textContent = 'It\'s a draw!';
+      window.NothingAudio?.click();
     }
 
     playerScoreEl.textContent = playerScore;
@@ -360,6 +365,8 @@ initPortfolioGame();
       setTimeout(function () {
         document.documentElement.classList.remove('theme-transition');
       }, TRANSITION_DURATION);
+      window.NothingAudio?.click();
+      window.GlyphMatrix?.pulse('theme', 'THEME // ' + theme.toUpperCase());
     }
 
     try {

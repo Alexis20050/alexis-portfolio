@@ -7,7 +7,7 @@
   <!-- SEO Meta Tags -->
   <title>Alexis / Interface — Developer Portfolio</title>
   <meta name="description" content="Portfolio of Alexis Genille S. Palicte, 3rd-Year BSIT Student at the University of Mindanao and aspiring web developer. Building functional and user-friendly digital solutions.">
-  <meta name="keywords" content="Alexis Genille Palicte, BSIT, University of Mindanao, Web Developer, Portfolio, Student">
+  <meta name="keywords" content="Alexis Genille Palicte, BSIT, University of Mindanao, Web Developer, Portfolio, Student, Nothing OS">
   <meta name="author" content="Alexis Genille S. Palicte">
 
   <!-- Open Graph -->
@@ -37,52 +37,90 @@
   <!-- Theme-color meta (read by browsers for UI tinting) -->
   <meta name="theme-color" content="#f5f5f3" id="metaThemeColor">
 
-  <!-- Anti-FOUC: apply saved theme before page renders -->
+  <!-- Anti-FOUC: apply saved theme & dot-grid preference before page renders -->
   <script>
     (function () {
       var theme = 'light';
-      try { var saved = localStorage.getItem('theme'); if (saved === 'dark' || saved === 'light') theme = saved; } catch (e) {}
+      var grid = 'on';
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark' || saved === 'light') theme = saved;
+        var savedGrid = localStorage.getItem('nothing-grid');
+        if (savedGrid === 'off' || savedGrid === 'on') grid = savedGrid;
+      } catch (e) {}
       document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('data-grid', grid);
       document.getElementById('metaThemeColor').setAttribute('content', theme === 'dark' ? '#0a0a0a' : '#f5f5f3');
     })();
   </script>
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=20261020">
-  <link rel="stylesheet" href="interface.css?v=20261020-game">
+  <link rel="stylesheet" href="style.css?v=20261224-nothing3">
+  <link rel="stylesheet" href="interface.css?v=20261224-nothing3">
 </head>
 
 <body class="interface-page">
   <button type="button" class="skip-link" data-focus-workspace>Skip to main content</button>
   <header class="interface-header">
-    <div class="interface-brand"><button type="button" class="nav-logo" data-interface-home aria-label="Alexis — Home"><svg class="wordmark" viewBox="0 0 41 7" aria-hidden="true" focusable="false" fill="currentColor"><circle cx="1.5" cy="0.5" r=".34"/><circle cx="2.5" cy="0.5" r=".34"/><circle cx="3.5" cy="0.5" r=".34"/><circle cx="0.5" cy="1.5" r=".34"/><circle cx="4.5" cy="1.5" r=".34"/><circle cx="0.5" cy="2.5" r=".34"/><circle cx="4.5" cy="2.5" r=".34"/><circle cx="0.5" cy="3.5" r=".34"/><circle cx="1.5" cy="3.5" r=".34"/><circle cx="2.5" cy="3.5" r=".34"/><circle cx="3.5" cy="3.5" r=".34"/><circle cx="4.5" cy="3.5" r=".34"/><circle cx="0.5" cy="4.5" r=".34"/><circle cx="4.5" cy="4.5" r=".34"/><circle cx="0.5" cy="5.5" r=".34"/><circle cx="4.5" cy="5.5" r=".34"/><circle cx="0.5" cy="6.5" r=".34"/><circle cx="4.5" cy="6.5" r=".34"/><circle cx="6.5" cy="0.5" r=".34"/><circle cx="6.5" cy="1.5" r=".34"/><circle cx="6.5" cy="2.5" r=".34"/><circle cx="6.5" cy="3.5" r=".34"/><circle cx="6.5" cy="4.5" r=".34"/><circle cx="6.5" cy="5.5" r=".34"/><circle cx="6.5" cy="6.5" r=".34"/><circle cx="7.5" cy="6.5" r=".34"/><circle cx="8.5" cy="6.5" r=".34"/><circle cx="9.5" cy="6.5" r=".34"/><circle cx="10.5" cy="6.5" r=".34"/><circle cx="12.5" cy="0.5" r=".34"/><circle cx="13.5" cy="0.5" r=".34"/><circle cx="14.5" cy="0.5" r=".34"/><circle cx="15.5" cy="0.5" r=".34"/><circle cx="16.5" cy="0.5" r=".34"/><circle cx="12.5" cy="1.5" r=".34"/><circle cx="12.5" cy="2.5" r=".34"/><circle cx="12.5" cy="3.5" r=".34"/><circle cx="13.5" cy="3.5" r=".34"/><circle cx="14.5" cy="3.5" r=".34"/><circle cx="15.5" cy="3.5" r=".34"/><circle cx="12.5" cy="4.5" r=".34"/><circle cx="12.5" cy="5.5" r=".34"/><circle cx="12.5" cy="6.5" r=".34"/><circle cx="13.5" cy="6.5" r=".34"/><circle cx="14.5" cy="6.5" r=".34"/><circle cx="15.5" cy="6.5" r=".34"/><circle cx="16.5" cy="6.5" r=".34"/><circle cx="18.5" cy="0.5" r=".34"/><circle cx="22.5" cy="0.5" r=".34"/><circle cx="18.5" cy="1.5" r=".34"/><circle cx="22.5" cy="1.5" r=".34"/><circle cx="19.5" cy="2.5" r=".34"/><circle cx="21.5" cy="2.5" r=".34"/><circle cx="20.5" cy="3.5" r=".34"/><circle cx="19.5" cy="4.5" r=".34"/><circle cx="21.5" cy="4.5" r=".34"/><circle cx="18.5" cy="5.5" r=".34"/><circle cx="22.5" cy="5.5" r=".34"/><circle cx="18.5" cy="6.5" r=".34"/><circle cx="22.5" cy="6.5" r=".34"/><circle cx="24.5" cy="0.5" r=".34"/><circle cx="25.5" cy="0.5" r=".34"/><circle cx="26.5" cy="0.5" r=".34"/><circle cx="27.5" cy="0.5" r=".34"/><circle cx="28.5" cy="0.5" r=".34"/><circle cx="26.5" cy="1.5" r=".34"/><circle cx="26.5" cy="2.5" r=".34"/><circle cx="26.5" cy="3.5" r=".34"/><circle cx="26.5" cy="4.5" r=".34"/><circle cx="26.5" cy="5.5" r=".34"/><circle cx="24.5" cy="6.5" r=".34"/><circle cx="25.5" cy="6.5" r=".34"/><circle cx="26.5" cy="6.5" r=".34"/><circle cx="27.5" cy="6.5" r=".34"/><circle cx="28.5" cy="6.5" r=".34"/><circle cx="31.5" cy="0.5" r=".34"/><circle cx="32.5" cy="0.5" r=".34"/><circle cx="33.5" cy="0.5" r=".34"/><circle cx="34.5" cy="0.5" r=".34"/><circle cx="30.5" cy="1.5" r=".34"/><circle cx="30.5" cy="2.5" r=".34"/><circle cx="31.5" cy="3.5" r=".34"/><circle cx="32.5" cy="3.5" r=".34"/><circle cx="33.5" cy="3.5" r=".34"/><circle cx="34.5" cy="4.5" r=".34"/><circle cx="34.5" cy="5.5" r=".34"/><circle cx="30.5" cy="6.5" r=".34"/><circle cx="31.5" cy="6.5" r=".34"/><circle cx="32.5" cy="6.5" r=".34"/><circle cx="33.5" cy="6.5" r=".34"/><circle cx="38.5" cy="5.5" r=".34"/><circle cx="39.5" cy="5.5" r=".34"/><circle cx="38.5" cy="6.5" r=".34"/><circle cx="39.5" cy="6.5" r=".34"/></svg></button><span class="interface-brand__divider" aria-hidden="true">/</span><span class="interface-brand__name">INTERFACE</span></div>
-    <div class="interface-location"><span class="signal-dot" aria-hidden="true"></span>Davao City, PH <span class="interface-location__separator">/</span> Personal workspace</div>
+    <div class="interface-brand"><button type="button" class="nav-logo" data-interface-home aria-label="Alexis — Home"><svg class="wordmark" viewBox="0 0 41 7" aria-hidden="true" focusable="false" fill="currentColor"><circle cx="1.5" cy="0.5" r=".34"/><circle cx="2.5" cy="0.5" r=".34"/><circle cx="3.5" cy="0.5" r=".34"/><circle cx="0.5" cy="1.5" r=".34"/><circle cx="4.5" cy="1.5" r=".34"/><circle cx="0.5" cy="2.5" r=".34"/><circle cx="4.5" cy="2.5" r=".34"/><circle cx="0.5" cy="3.5" r=".34"/><circle cx="1.5" cy="3.5" r=".34"/><circle cx="2.5" cy="3.5" r=".34"/><circle cx="3.5" cy="3.5" r=".34"/><circle cx="4.5" cy="3.5" r=".34"/><circle cx="0.5" cy="4.5" r=".34"/><circle cx="4.5" cy="4.5" r=".34"/><circle cx="0.5" cy="5.5" r=".34"/><circle cx="4.5" cy="5.5" r=".34"/><circle cx="0.5" cy="6.5" r=".34"/><circle cx="4.5" cy="6.5" r=".34"/><circle cx="6.5" cy="0.5" r=".34"/><circle cx="6.5" cy="1.5" r=".34"/><circle cx="6.5" cy="2.5" r=".34"/><circle cx="6.5" cy="3.5" r=".34"/><circle cx="6.5" cy="4.5" r=".34"/><circle cx="6.5" cy="5.5" r=".34"/><circle cx="6.5" cy="6.5" r=".34"/><circle cx="7.5" cy="6.5" r=".34"/><circle cx="8.5" cy="6.5" r=".34"/><circle cx="9.5" cy="6.5" r=".34"/><circle cx="10.5" cy="6.5" r=".34"/><circle cx="12.5" cy="0.5" r=".34"/><circle cx="13.5" cy="0.5" r=".34"/><circle cx="14.5" cy="0.5" r=".34"/><circle cx="15.5" cy="0.5" r=".34"/><circle cx="16.5" cy="0.5" r=".34"/><circle cx="12.5" cy="1.5" r=".34"/><circle cx="12.5" cy="2.5" r=".34"/><circle cx="12.5" cy="3.5" r=".34"/><circle cx="13.5" cy="3.5" r=".34"/><circle cx="14.5" cy="3.5" r=".34"/><circle cx="15.5" cy="3.5" r=".34"/><circle cx="12.5" cy="4.5" r=".34"/><circle cx="12.5" cy="5.5" r=".34"/><circle cx="12.5" cy="6.5" r=".34"/><circle cx="13.5" cy="6.5" r=".34"/><circle cx="14.5" cy="6.5" r=".34"/><circle cx="15.5" cy="6.5" r=".34"/><circle cx="16.5" cy="6.5" r=".34"/><circle cx="18.5" cy="0.5" r=".34"/><circle cx="22.5" cy="0.5" r=".34"/><circle cx="18.5" cy="1.5" r=".34"/><circle cx="22.5" cy="1.5" r=".34"/><circle cx="19.5" cy="2.5" r=".34"/><circle cx="21.5" cy="2.5" r=".34"/><circle cx="20.5" cy="3.5" r=".34"/><circle cx="19.5" cy="4.5" r=".34"/><circle cx="21.5" cy="4.5" r=".34"/><circle cx="18.5" cy="5.5" r=".34"/><circle cx="22.5" cy="5.5" r=".34"/><circle cx="18.5" cy="6.5" r=".34"/><circle cx="22.5" cy="6.5" r=".34"/><circle cx="24.5" cy="0.5" r=".34"/><circle cx="25.5" cy="0.5" r=".34"/><circle cx="26.5" cy="0.5" r=".34"/><circle cx="27.5" cy="0.5" r=".34"/><circle cx="28.5" cy="0.5" r=".34"/><circle cx="26.5" cy="1.5" r=".34"/><circle cx="26.5" cy="2.5" r=".34"/><circle cx="26.5" cy="3.5" r=".34"/><circle cx="26.5" cy="4.5" r=".34"/><circle cx="26.5" cy="5.5" r=".34"/><circle cx="24.5" cy="6.5" r=".34"/><circle cx="25.5" cy="6.5" r=".34"/><circle cx="26.5" cy="6.5" r=".34"/><circle cx="27.5" cy="6.5" r=".34"/><circle cx="28.5" cy="6.5" r=".34"/><circle cx="31.5" cy="0.5" r=".34"/><circle cx="32.5" cy="0.5" r=".34"/><circle cx="33.5" cy="0.5" r=".34"/><circle cx="34.5" cy="0.5" r=".34"/><circle cx="30.5" cy="1.5" r=".34"/><circle cx="30.5" cy="2.5" r=".34"/><circle cx="31.5" cy="3.5" r=".34"/><circle cx="32.5" cy="3.5" r=".34"/><circle cx="33.5" cy="3.5" r=".34"/><circle cx="34.5" cy="4.5" r=".34"/><circle cx="34.5" cy="5.5" r=".34"/><circle cx="30.5" cy="6.5" r=".34"/><circle cx="31.5" cy="6.5" r=".34"/><circle cx="32.5" cy="6.5" r=".34"/><circle cx="33.5" cy="6.5" r=".34"/><circle cx="38.5" cy="5.5" r=".34"/><circle cx="39.5" cy="5.5" r=".34"/><circle cx="38.5" cy="6.5" r=".34"/><circle cx="39.5" cy="6.5" r=".34"/></svg></button><span class="interface-brand__divider" aria-hidden="true">/</span><span class="interface-brand__name">OS 3.0</span></div>
+    <div class="interface-location"><span class="signal-dot glyph-led" aria-hidden="true"></span>Davao City, PH <span class="interface-location__separator">/</span> <span id="timeDelta">UTC+8</span></div>
     <div class="interface-status" aria-label="System status">
-      <div class="interface-clock" id="liveClock" aria-label="System clock">
+      <div class="interface-clock" id="liveClock" aria-label="Davao Philippines system clock">
         <span class="clock-time font-dot">00:00:00</span>
         <span class="clock-zone font-dot">PHT</span>
       </div>
-      <div class="status-badge"><span class="signal-dot signal-dot--active" aria-hidden="true"></span><span class="font-dot">ONLINE</span></div>
+      <div class="status-badge" id="availabilityBadge"><span class="signal-dot signal-dot--active" aria-hidden="true"></span><span class="font-dot" id="statusBadgeText">ONLINE</span></div>
     </div>
     <nav class="interface-navigation" aria-label="Portfolio navigation">
+      <button type="button" class="essential-trigger" data-open-essential aria-label="Open Essential Space smart search (Ctrl+K)" title="Essential Space (Ctrl+K)">
+        <span class="signal-dot signal-dot--active" aria-hidden="true"></span>
+        <span>Essential</span>
+        <kbd aria-hidden="true">⌘K</kbd>
+      </button>
       <button type="button" class="game-launch" data-open-app="game"><svg viewBox="0 0 48 48" class="app-icon" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 14h22l8 20c2 7-4 9-8 3l-5-5H18l-5 5c-4 6-10 4-8-3zM13 21v10M8 26h10"/><circle cx="32" cy="23" r="1.5"/><circle cx="37" cy="28" r="1.5"/></svg><span>Game</span></button>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Change theme"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
     </nav>
   </header>
 
   <main class="interface-workspace" id="main" tabindex="-1">
+    <div class="workspace-ambient" aria-hidden="true">
+      <div class="ambient-dots"></div>
+      <div class="ambient-ring ambient-ring--one"></div>
+      <div class="ambient-ring ambient-ring--two"></div>
+      <div class="ambient-glow"></div>
+    </div>
     <div class="interface-home" id="interfaceHome">
-      <div class="workspace-meta"><span>PERSONAL PORTFOLIO / 2026</span><span class="workspace-hint">Click an application to explore <span aria-hidden="true">↘</span></span></div>
+      <div class="workspace-meta"><span>NOTHING OS PORTFOLIO // REV 3.0</span><span class="workspace-hint">Press Ctrl+K for Essential Space or click an app <span aria-hidden="true">↘</span></span></div>
       <div class="workspace-grid">
         <section class="workspace-intro" aria-labelledby="interfaceTitle">
-          <div class="profile-chip"><img src="2x2.jpg" width="720" height="720" alt="" fetchpriority="high"><div><p>Alexis Genille S. Palicte</p><span>BSIT student &amp; aspiring developer</span></div></div>
-          <h1 id="interfaceTitle">A curious mind.<br>An open<br><span class="dot-text">interface.</span></h1>
-          <p class="workspace-description">I build for the web, explore software, and learn by making things. Welcome to my little corner of the internet.</p>
-          <button type="button" data-open-app="projects" class="btn btn--primary">Explore my projects <span aria-hidden="true">↗</span></button>
-          <p class="workspace-education">3rd-year BSIT / University of Mindanao</p>
+          <div class="profile-chip"><span class="profile-avatar"><img src="2x2.jpg" width="720" height="720" alt="" fetchpriority="high"></span><div><p>Alexis Genille S. Palicte</p><span>BSIT student &amp; aspiring developer</span></div></div>
+          <h1 id="interfaceTitle">A curious mind.<br>An open<br><span class="dot-text font-dot">interface.</span></h1>
+          <p class="workspace-description">I build for the web, explore software, and learn by making things. Welcome to my Nothing OS–inspired corner of the internet.</p>
+          <div class="workspace-cta-row">
+            <button type="button" data-open-app="projects" class="btn btn--primary">Explore my projects <span aria-hidden="true">↗</span></button>
+            <button type="button" data-open-essential class="btn btn--outline btn--pill">Ask Essential Space <span aria-hidden="true">⌘K</span></button>
+          </div>
+          <div class="quick-settings" role="group" aria-label="Nothing OS quick settings">
+            <button type="button" class="qs-pill" id="qsAudio" aria-pressed="false">
+              <span class="qs-pill__dot" aria-hidden="true"></span>
+              <span class="qs-pill__label">Audio</span>
+              <span class="qs-pill__state font-dot" id="qsAudioState">OFF</span>
+            </button>
+            <button type="button" class="qs-pill" id="qsGlyph" aria-label="Cycle Glyph Matrix mode">
+              <span class="qs-pill__dot qs-pill__dot--red" aria-hidden="true"></span>
+              <span class="qs-pill__label">Glyph</span>
+              <span class="qs-pill__state font-dot" id="qsGlyphState">REACTIVE</span>
+            </button>
+            <button type="button" class="qs-pill" id="qsGrid" aria-pressed="true">
+              <span class="qs-pill__dot" aria-hidden="true"></span>
+              <span class="qs-pill__label">Dot Grid</span>
+              <span class="qs-pill__state font-dot" id="qsGridState">ON</span>
+            </button>
+          </div>
+          <p class="workspace-education">3rd-year BSIT / University of Mindanao / Open to OJT &amp; Collabs</p>
         </section>
         <section class="application-launcher" aria-labelledby="launcherTitle">
-          <div class="launcher-heading"><h2 id="launcherTitle">Make yourself at home.</h2><span>( 04 )</span></div>
+          <div class="launcher-heading"><h2 id="launcherTitle">Make yourself at home.</h2><span class="font-dot">( 04 )</span></div>
           <nav class="app-grid" aria-label="Portfolio applications"><button type="button" class="app-tile" data-open-app="about">
   <span class="app-tile__top"><span>001 / APPLICATION</span><span class="app-tile__arrow" aria-hidden="true">↗</span></span>
   <svg viewBox="0 0 48 48" class="app-icon" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="24" cy="16" r="8"/><path d="M9 42v-5a15 15 0 0 1 30 0v5M6 9V5h4M38 5h4v4"/></svg><span class="app-tile__name">About</span><span class="app-tile__description">The person behind the code.</span>
@@ -103,17 +141,52 @@
   <svg viewBox="0 0 48 48" class="app-icon" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M6 8h36v26H23L12 43v-9H6zM14 18h20M14 25h12"/></svg><span class="app-tile__name">Contact</span><span class="app-tile__description">Start a conversation.</span>
   <span class="app-tile__state">Open window <span aria-hidden="true">+</span></span>
 </button></nav>
-          <p class="launcher-help"><span class="signal-dot" aria-hidden="true"></span><span class="desktop-help">Open. Move. Explore. Each window is yours to arrange.</span><span class="mobile-help">Tap an app to explore. Return here whenever you like.</span></p>
+          <p class="launcher-help"><span class="signal-dot" aria-hidden="true"></span><span class="desktop-help">Drag, snap (Alt+←/→), or press Alt+1–5 to jump between windows.</span><span class="mobile-help">Tap an app or Essential Space to explore.</span></p>
         </section>
       </div>
-      <div class="workspace-notes">
-        <button type="button" class="workspace-latest" data-open-app="projects" data-project="0"><span class="micro-label">IN FOCUS / LATEST PROJECT</span><strong>Veritas Core</strong><span>College demo <span aria-hidden="true">↗</span></span></button>
-        <div class="workspace-principle"><span class="micro-label">THE APPROACH</span><p>Thoughtful code.<br>Useful experiences.</p><svg viewBox="0 0 80 40" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="24" cy="8" r="3"/><circle cx="40" cy="8" r="3"/><circle cx="56" cy="8" r="3"/><circle cx="72" cy="8" r="3"/><circle cx="8" cy="24" r="3"/><circle cx="24" cy="24" r="3"/><circle cx="40" cy="24" r="3"/><circle cx="56" cy="24" r="3"/><circle cx="72" cy="24" r="3"/></svg></div>
+      <div class="workspace-notes workspace-bento">
+        <button type="button" class="workspace-latest bento-card" data-open-app="projects" data-project="0">
+          <span class="micro-label"><span class="signal-dot signal-dot--active" aria-hidden="true"></span> IN FOCUS / LATEST PROJECT</span>
+          <strong>Veritas Core</strong>
+          <span>College demo <span aria-hidden="true">↗</span></span>
+        </button>
+
+        <button type="button" class="bento-card bento-glyph" id="glyphWidget" aria-label="Glyph Matrix LED display — click to cycle mode">
+          <div class="bento-glyph__info">
+            <span class="micro-label">GLYPH MATRIX // 11×11</span>
+            <strong class="font-dot" id="glyphModeLabel">REACTIVE</strong>
+            <span class="bento-glyph__event" id="glyphEventLabel">IDLE // READY</span>
+          </div>
+          <canvas id="glyphCanvas" class="bento-glyph__canvas" width="110" height="110" aria-hidden="true"></canvas>
+        </button>
+
+        <button type="button" class="bento-card bento-telemetry" id="githubWidget" data-open-app="projects" aria-label="GitHub engineering telemetry — open Projects">
+          <div class="bento-telemetry__top">
+            <span class="micro-label">GITHUB // @ALEXIS20050</span>
+            <span class="bento-telemetry__badge font-dot" id="ghStatus">SYNC</span>
+          </div>
+          <div class="bento-telemetry__stats">
+            <div><strong class="font-dot" id="ghRepos">04+</strong><span>REPOS</span></div>
+            <div><strong class="font-dot" id="ghStack">07</strong><span>TECH</span></div>
+          </div>
+          <span class="bento-telemetry__latest" id="ghLatest">Latest: Veritas Core &amp; DormiHub ↗</span>
+        </button>
       </div>
       <div class="workspace-telemetry" aria-label="System telemetry">
-        <span><span class="signal-dot signal-dot--active" aria-hidden="true"></span>NOTHING OS INSPIRED INTERFACE // SINGLE-PAGE ONLY</span>
-        <span>LOCATION // 07.07° N, 125.61° E // DAVAO CITY, PH</span>
-        <span>BUILD // HTML5 • CSS3 • JAVASCRIPT • ZERO RUNTIME DEPENDENCIES</span>
+        <div class="telemetry-track">
+          <div class="telemetry-group">
+            <span><span class="signal-dot signal-dot--active" aria-hidden="true"></span>NOTHING OS 3.0 INSPIRED INTERFACE // SINGLE-PAGE ONLY</span>
+            <span>LOCATION // 07.07° N, 125.61° E // DAVAO CITY, PH</span>
+            <span>GLYPH MATRIX 11×11 // ESSENTIAL SPACE READY [CTRL+K]</span>
+            <span>BUILD // HTML5 • CSS3 • JAVASCRIPT • ZERO RUNTIME DEPENDENCIES</span>
+          </div>
+          <div class="telemetry-group" aria-hidden="true">
+            <span><span class="signal-dot signal-dot--active" aria-hidden="true"></span>NOTHING OS 3.0 INSPIRED INTERFACE // SINGLE-PAGE ONLY</span>
+            <span>LOCATION // 07.07° N, 125.61° E // DAVAO CITY, PH</span>
+            <span>GLYPH MATRIX 11×11 // ESSENTIAL SPACE READY [CTRL+K]</span>
+            <span>BUILD // HTML5 • CSS3 • JAVASCRIPT • ZERO RUNTIME DEPENDENCIES</span>
+          </div>
+        </div>
       </div>
       <noscript><p class="no-script-note">Enable JavaScript to explore About, Projects, Skills, and Contact in this interface.</p></noscript>
     </div>
@@ -132,11 +205,14 @@
           <p>As an aspiring developer, my goal is to continue growing, gain real-world experience, collaborate on meaningful projects, and create innovative solutions that make everyday tasks easier for people and businesses.</p>
           <div class="cta-btns">
             <button type="button" data-open-app="projects" class="btn btn--primary">See my projects <span aria-hidden="true">↗</span></button>
-            <a href="https://www.linkedin.com/in/alexis-genille-palicte-8194b232a" target="_blank" rel="noopener noreferrer" class="btn btn--outline">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+            <button type="button" data-print-spec class="btn btn--outline">Print Spec Sheet <span aria-hidden="true">⎙</span></button>
+            <a href="https://www.linkedin.com/in/alexis-genille-palicte-8194b232a" target="_blank" rel="noopener noreferrer" class="btn btn--outline">LinkedIn <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div class="about-bio__img-wrap">
-          <img src="2x2.jpg" alt="Profile photo of Alexis Genille S. Palicte" class="about-bio__img" width="720" height="720" loading="eager">
+          <div class="about-photo-frame">
+            <img src="2x2.jpg" alt="Profile photo of Alexis Genille S. Palicte" class="about-bio__img" width="720" height="720" loading="eager">
+          </div>
           <p class="about-photo-caption">Alexis Palicte <span>Student &amp; developer</span></p>
         </div>
       </div>
@@ -154,46 +230,82 @@
         <article class="info-card">
           <span class="info-card__num font-dot">03</span>
           <h3>Location</h3>
-          <p>Davao City, Philippines</p>
+          <p>Davao City, Philippines (UTC+8)</p>
         </article>
       </div>
     </template>
 
     <template id="template-projects">
       <div class="projects-grid">
-        <article class="project-card project-card--veritas" id="veritas-core">
+        <article class="project-card project-card--veritas" id="veritas-core" data-category="web">
           <div class="project-card__cover" aria-hidden="true"><span>VERITAS<br><strong>CORE</strong></span><span class="project-card__cover-caption">01 / Web application<br>College demo</span></div>
           <div class="project-card__body">
             <p class="project-card__eyebrow">01 / Latest project</p>
             <h3><a href="https://veritas-core-college-demo.onrender.com/" target="_blank" rel="noopener noreferrer">Veritas Core &mdash; College Demo <span aria-hidden="true">↗</span></a></h3>
-            <p>My latest web project: Veritas Core. Explore the college demo through the hosted application.</p>
-            <div class="project-tags"><span class="project-tag">Web Application</span><span class="project-tag project-tag--accent">College Demo</span></div>
-            <a class="project-card__link" href="https://veritas-core-college-demo.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo <span aria-hidden="true">↗</span></a>
+            <dl class="spec-strip">
+              <div><dt>ROLE</dt><dd>Web Developer</dd></div>
+              <div><dt>YEAR</dt><dd>2026</dd></div>
+              <div><dt>STATUS</dt><dd class="spec-live"><span class="signal-dot signal-dot--active" aria-hidden="true"></span>LIVE DEMO</dd></div>
+            </dl>
+            <p>Hosted college demo web application built to deliver responsive academic workflows and clear interface hierarchy in production.</p>
+            <ul class="project-highlights">
+              <li>Deployed live on Render as an interactive college demonstration.</li>
+              <li>Structured for clear navigation, fast rendering, and accessible interaction.</li>
+              <li>Translates core academic system workflows into a clean browser UI.</li>
+            </ul>
+            <div class="project-tags"><span class="project-tag">Web Application</span><span class="project-tag project-tag--accent">College Demo</span><span class="project-tag">Hosted</span></div>
+            <div class="project-card__actions">
+              <a class="project-card__link" href="https://veritas-core-college-demo.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo <span aria-hidden="true">↗</span></a>
+              <button type="button" class="copy-button copy-button--inline" data-copy-url="https://veritas-core-college-demo.onrender.com/">Copy Demo URL</button>
+            </div>
           </div>
         </article>
 
-        <article class="project-card project-card--featured" id="dormihub">
+        <article class="project-card project-card--featured" id="dormihub" data-category="web">
           <figure class="project-preview"><img src="Screenshot 2026-08-04 190849.png" alt="Screenshot of the DormiHub Dormitory Management System interface" class="project-card__img" width="1910" height="860" loading="eager"></figure>
           <div class="project-card__body">
             <p class="project-card__eyebrow">02 / Featured project</p>
             <h3><a href="https://dormihub.onrender.com/" target="_blank" rel="noopener noreferrer">DormiHub – Dormitory Management System <span aria-hidden="true">↗</span></a></h3>
+            <dl class="spec-strip">
+              <div><dt>ROLE</dt><dd>Full-Stack Developer</dd></div>
+              <div><dt>YEAR</dt><dd>2026</dd></div>
+              <div><dt>STATUS</dt><dd class="spec-live"><span class="signal-dot signal-dot--active" aria-hidden="true"></span>LIVE DEMO</dd></div>
+            </dl>
             <p>A Laravel platform for dormitory room tracking, resident applications, and maintenance requests. Role-based dashboards give admins, staff, and residents the tools they need, from managing rooms and pricing to browsing availability.</p>
+            <ul class="project-highlights">
+              <li>Role-based dashboards for admins, staff, and dormitory residents.</li>
+              <li>Live occupancy overview, room pricing controls, and maintenance queues.</li>
+              <li>Laravel MVC architecture backed by structured MySQL data models.</li>
+            </ul>
             <div class="project-tags">
               <span class="project-tag">Laravel</span>
               <span class="project-tag">Full-Stack</span>
               <span class="project-tag">MySQL</span>
               <span class="project-tag">MVC</span>
             </div>
-            <a class="project-card__link" href="https://dormihub.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="DormiHub live demo (opens in a new tab)">Live Demo <span aria-hidden="true">↗</span></a>
+            <div class="project-card__actions">
+              <a class="project-card__link" href="https://dormihub.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="DormiHub live demo (opens in a new tab)">Live Demo <span aria-hidden="true">↗</span></a>
+              <button type="button" class="copy-button copy-button--inline" data-copy-url="https://dormihub.onrender.com/">Copy Demo URL</button>
+            </div>
           </div>
         </article>
 
-        <article class="project-card" id="pos-system">
+        <article class="project-card" id="pos-system" data-category="desktop">
           <div class="project-card__icon" aria-hidden="true"><span>03 / Desktop software</span><strong class="dot-text font-dot">POS.</strong><span>Python × PyQt</span></div>
           <div class="project-card__body">
             <p class="project-card__eyebrow">03 / Academic System</p>
             <h3>POS Computer Parts and Services System</h3>
+            <dl class="spec-strip">
+              <div><dt>ROLE</dt><dd>Desktop Developer</dd></div>
+              <div><dt>YEAR</dt><dd>2025</dd></div>
+              <div><dt>STATUS</dt><dd>ARCHIVE</dd></div>
+            </dl>
             <p>A comprehensive Point of Sale system built with Python and PyQt for managing computer hardware inventory, sales transactions, customer data, and service tracking with real-time reporting capabilities.</p>
+            <ul class="project-highlights">
+              <li>Unified computer parts stock management with repair/service job tracking.</li>
+              <li>MySQL-backed transaction logging and instant counter checkout reports.</li>
+              <li>Built with Python and PyQt for responsive desktop ergonomics.</li>
+            </ul>
             <div class="project-tags">
               <span class="project-tag">Python</span>
               <span class="project-tag">PyQt</span>
@@ -203,12 +315,22 @@
           </div>
         </article>
 
-        <article class="project-card" id="portfolio-website">
+        <article class="project-card" id="portfolio-website" data-category="web">
           <div class="project-card__icon" aria-hidden="true"><span>04 / Single-Page System</span><strong class="dot-text font-dot">ALEXIS.</strong><span>HTML / CSS / JavaScript</span></div>
           <div class="project-card__body">
             <p class="project-card__eyebrow">04 / Portfolio System</p>
             <h3>Personal Portfolio Website</h3>
-            <p>A modern, responsive single-page personal portfolio website inspired by Nothing OS, built with HTML, CSS, and JavaScript. Features a window management system with drag, minimize, maximize, and responsive mobile overlay.</p>
+            <dl class="spec-strip">
+              <div><dt>ROLE</dt><dd>Design &amp; Engineering</dd></div>
+              <div><dt>YEAR</dt><dd>2026</dd></div>
+              <div><dt>STATUS</dt><dd class="spec-live"><span class="signal-dot signal-dot--active" aria-hidden="true"></span>ACTIVE OS</dd></div>
+            </dl>
+            <p>A zero-dependency single-page personal portfolio inspired by Nothing OS 3.0. Features draggable &amp; snappable windows, an interactive 11×11 Glyph Matrix LED canvas, Essential Space smart search, optional Web Audio acoustics, and built-in dot-matrix games.</p>
+            <ul class="project-highlights">
+              <li>Pure HTML5, CSS3 design tokens, and modular vanilla JavaScript — zero runtime packages.</li>
+              <li>Interactive Glyph Matrix LED display, Essential Space (Ctrl+K), and cross-app skill linking.</li>
+              <li>Verified with automated Chrome DevTools browser checks across 8 viewport widths.</li>
+            </ul>
             <div class="project-tags">
               <span class="project-tag">HTML</span>
               <span class="project-tag">CSS</span>
@@ -222,7 +344,7 @@
 
     <template id="template-skills">
       <div class="skills-grid">
-        <article class="skill-card">
+        <article class="skill-card" data-skill-id="laravel">
           <div class="skill-card__top">
             <span class="skill-card__version font-dot">Web applications</span>
           </div>
@@ -230,7 +352,7 @@
           <p>Building web applications with MVC architecture, database integration, and authentication.</p>
         </article>
 
-        <article class="skill-card">
+        <article class="skill-card" data-skill-id="flutter">
           <div class="skill-card__top">
             <span class="skill-card__version font-dot">Cross-platform</span>
           </div>
@@ -238,7 +360,7 @@
           <p>Creating cross-platform applications with Dart and reusable UI widgets.</p>
         </article>
 
-        <article class="skill-card">
+        <article class="skill-card" data-skill-id="html">
           <div class="skill-card__top">
             <span class="skill-card__version font-dot">Structure</span>
           </div>
@@ -246,7 +368,7 @@
           <p>Building semantic, accessible, and well-structured web pages.</p>
         </article>
 
-        <article class="skill-card">
+        <article class="skill-card" data-skill-id="css">
           <div class="skill-card__top">
             <span class="skill-card__version font-dot">Design</span>
           </div>
@@ -254,7 +376,7 @@
           <p>Creating responsive layouts and modern, clean visual designs.</p>
         </article>
 
-        <article class="skill-card">
+        <article class="skill-card" data-skill-id="java">
           <div class="skill-card__top">
             <span class="skill-card__version font-dot">Applications</span>
           </div>
@@ -262,7 +384,7 @@
           <p>Object-oriented programming and building desktop applications.</p>
         </article>
 
-        <article class="skill-card">
+        <article class="skill-card" data-skill-id="networking">
           <div class="skill-card__top">
             <span class="skill-card__version font-dot">Foundations</span>
           </div>
@@ -270,7 +392,7 @@
           <p>Understanding network fundamentals, configuration, and security basics.</p>
         </article>
 
-        <article class="skill-card">
+        <article class="skill-card" data-skill-id="python">
           <div class="skill-card__top">
             <span class="skill-card__version font-dot">Desktop &amp; scripting</span>
           </div>
@@ -285,7 +407,7 @@
         <p class="micro-label">004 / TRANSMISSION CHANNELS</p>
         <h2>Good things start<br>with a <span class="dot-text font-dot">conversation.</span></h2>
         <div>
-          <p>Have a project in mind, something to share, or a new idea to explore? Let's talk.</p>
+          <p>Have a project in mind, an OJT opportunity, or a new idea to explore? Pick a topic below or connect directly.</p>
           <a href="https://www.linkedin.com/in/alexis-genille-palicte-8194b232a" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -297,8 +419,16 @@
       </div>
     </template>
     <template id="template-game">
+      <div class="game-tabs" role="tablist" aria-label="Choose a game">
+        <button type="button" id="game-tab-rps" role="tab" aria-selected="true" aria-controls="game-panel-rps" data-select-game="rps">01 / RPS</button>
+        <button type="button" id="game-tab-snake" role="tab" aria-selected="false" aria-controls="game-panel-snake" tabindex="-1" data-select-game="snake">02 / Snake</button>
+        <button type="button" id="game-tab-memory" role="tab" aria-selected="false" aria-controls="game-panel-memory" tabindex="-1" data-select-game="memory">03 / Glyph</button>
+        <button type="button" id="game-tab-reflex" role="tab" aria-selected="false" aria-controls="game-panel-reflex" tabindex="-1" data-select-game="reflex">04 / Reflex</button>
+      </div>
+      <div class="game-panel" id="game-panel-rps" role="tabpanel" aria-labelledby="game-tab-rps" data-game-panel="rps">
+
 <div class="game__body">
-<h3 class="game__title">Rock. Paper.<br/><span class="dot-text">Scissors.</span></h3>
+<h3 class="game__title">Rock. Paper.<br/><span class="dot-text font-dot">Scissors.</span></h3>
 <p class="game__subtitle">Play against the computer. First to 5 wins!</p>
 <!-- Scoreboard -->
 <div class="game__scoreboard">
@@ -354,6 +484,47 @@
         </button>
 </div>
 </div>
+
+      </div>
+      <div class="game-panel snake-game" id="game-panel-snake" role="tabpanel" aria-labelledby="game-tab-snake" data-game-panel="snake" hidden>
+        <div class="snake-heading"><p class="micro-label">02 / DOT MATRIX ARCADE</p><h3 class="dot-text font-dot">Snake.</h3><p>Follow the signal. Find the red dot.</p></div>
+        <div class="snake-scoreboard"><div><span>Score</span><strong class="snake-score font-dot">00</strong></div><div><span>Personal best</span><strong class="snake-best font-dot">00</strong></div><span class="snake-grid-label font-dot">20 x 20</span></div>
+        <div class="snake-actions"><button type="button" class="btn btn--primary" data-snake-action="start">Start game ↗</button><button type="button" class="btn btn--outline" data-snake-action="pause" aria-label="Pause Snake" disabled>Pause</button></div>
+        <p class="snake-status" role="status" aria-live="polite" aria-atomic="true">Ready. Start when you are.</p>
+        <canvas class="snake-board" width="400" height="400" tabindex="0" role="application" aria-label="Snake playfield" aria-describedby="snake-help">Use arrow keys or WASD to guide the snake to the red food. Avoid the walls and your own tail.</canvas>
+        <div class="snake-navigation" role="group" aria-label="Snake direction controls"><button type="button" data-snake-direction="up" aria-label="Move up">↑</button><button type="button" data-snake-direction="left" aria-label="Move left">←</button><span aria-hidden="true">+</span><button type="button" data-snake-direction="right" aria-label="Move right">→</button><button type="button" data-snake-direction="down" aria-label="Move down">↓</button></div>
+        <p class="snake-help" id="snake-help">Arrow keys / WASD to steer. Space or P to pause. On mobile, swipe the board or use the direction buttons. Pauses when you leave this game.</p>
+      </div>
+      <div class="game-panel memory-game" id="game-panel-memory" role="tabpanel" aria-labelledby="game-tab-memory" data-game-panel="memory" hidden>
+        <div class="snake-heading"><p class="micro-label">03 / GLYPH MATRIX</p><h3 class="dot-text font-dot">Glyph Memory.</h3><p>Repeat the illuminated LED sequence.</p></div>
+        <div class="snake-scoreboard"><div><span>Round</span><strong class="memory-round font-dot">00</strong></div><div><span>Best</span><strong class="memory-best font-dot">00</strong></div><span class="snake-grid-label font-dot">3 x 3 LED</span></div>
+        <div class="snake-actions"><button type="button" class="btn btn--primary" data-memory-action="start">Start sequence ↗</button></div>
+        <p class="memory-status snake-status" role="status" aria-live="polite" aria-atomic="true">Ready. Watch the Glyph pads and repeat.</p>
+        <div class="memory-grid" role="group" aria-label="Glyph Memory LED pads">
+          <button type="button" class="glyph-pad" data-glyph-pad="0" aria-label="Glyph pad 1"><span class="font-dot">01</span></button>
+          <button type="button" class="glyph-pad" data-glyph-pad="1" aria-label="Glyph pad 2"><span class="font-dot">02</span></button>
+          <button type="button" class="glyph-pad" data-glyph-pad="2" aria-label="Glyph pad 3"><span class="font-dot">03</span></button>
+          <button type="button" class="glyph-pad" data-glyph-pad="3" aria-label="Glyph pad 4"><span class="font-dot">04</span></button>
+          <button type="button" class="glyph-pad" data-glyph-pad="4" aria-label="Glyph pad 5"><span class="font-dot">05</span></button>
+          <button type="button" class="glyph-pad" data-glyph-pad="5" aria-label="Glyph pad 6"><span class="font-dot">06</span></button>
+          <button type="button" class="glyph-pad" data-glyph-pad="6" aria-label="Glyph pad 7"><span class="font-dot">07</span></button>
+          <button type="button" class="glyph-pad" data-glyph-pad="7" aria-label="Glyph pad 8"><span class="font-dot">08</span></button>
+          <button type="button" class="glyph-pad" data-glyph-pad="8" aria-label="Glyph pad 9"><span class="font-dot">09</span></button>
+        </div>
+        <p class="snake-help">Tap pads or press keys 1–9 to repeat the Glyph LED sequence. Turn on Audio for musical tones.</p>
+      </div>
+      <div class="game-panel reflex-game" id="game-panel-reflex" role="tabpanel" aria-labelledby="game-tab-reflex" data-game-panel="reflex" hidden>
+        <div class="snake-heading"><p class="micro-label">04 / SPEED TELEMETRY</p><h3 class="dot-text font-dot">Signal Reflex.</h3><p>React the instant the red signal triggers.</p></div>
+        <div class="snake-scoreboard"><div><span>Last</span><strong class="reflex-last font-dot">--</strong></div><div><span>Best</span><strong class="reflex-best font-dot">--</strong></div><div><span>Avg</span><strong class="reflex-avg font-dot">--</strong></div></div>
+        <p class="reflex-status snake-status" role="status" aria-live="polite" aria-atomic="true">Tap the pad below to begin a reaction test.</p>
+        <button type="button" class="reflex-pad" aria-label="Signal Reflex reaction pad">
+          <span class="reflex-pad__dot" aria-hidden="true"></span>
+          <strong class="reflex-pad__label font-dot">START TEST</strong>
+          <span class="reflex-pad__sub">Tap pad or press Space</span>
+        </button>
+        <div class="snake-actions"><button type="button" class="btn btn--outline" data-reflex-action="reset">Reset session ↺</button></div>
+        <p class="snake-help">Wait for the full red signal before tapping. Early taps trigger a false start.</p>
+      </div>
     </template>
   </main>
 
@@ -366,8 +537,44 @@
 <button type="button" class="dock-app" data-open-app="game" aria-label="Open Game"><svg viewBox="0 0 48 48" class="app-icon" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 14h22l8 20c2 7-4 9-8 3l-5-5H18l-5 5c-4 6-10 4-8-3zM13 21v10M8 26h10"/><circle cx="32" cy="23" r="1.5"/><circle cx="37" cy="28" r="1.5"/></svg><span>Game</span><span class="dock-indicator" aria-hidden="true"></span></button></nav>
     <div class="dock-tools"><button type="button" id="showHome" data-interface-home class="home-control" hidden aria-label="Minimize all windows and show home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></svg><span>Home</span></button><span class="dock-copyright">© 2026 ALEXIS.</span></div>
   </footer>
+
+  <!-- Printable Nothing Hardware-Manual Spec Sheet (visible only in @media print) -->
+  <section class="print-spec-sheet" id="printSpecSheet" aria-hidden="true">
+    <header class="print-spec__header">
+      <div>
+        <p class="print-spec__eyebrow">NOTHING OS // DEVELOPER SPECIFICATION SHEET</p>
+        <h2>ALEXIS GENILLE S. PALICTE</h2>
+        <p>3rd-Year BSIT Student &amp; Aspiring Web Developer — University of Mindanao, Davao City, PH</p>
+      </div>
+      <div class="print-spec__meta">
+        <span>EMAIL: a.palicte.558276@umindanao.edu.ph</span>
+        <span>GITHUB: github.com/Alexis20050</span>
+        <span>LINKEDIN: /in/alexis-genille-palicte-8194b232a</span>
+      </div>
+    </header>
+    <div class="print-spec__section">
+      <h3>01 / TECHNICAL STACK</h3>
+      <p>Laravel (MVC, MySQL, Auth) • Flutter / Dart • HTML5 • CSS3 • JavaScript • Python / PyQt • Java • Networking Foundations</p>
+    </div>
+    <div class="print-spec__section">
+      <h3>02 / SELECTED PROJECTS</h3>
+      <ul>
+        <li><strong>Veritas Core — College Demo (2026):</strong> Hosted web application demonstrating responsive academic workflows (veritas-core-college-demo.onrender.com).</li>
+        <li><strong>DormiHub — Dormitory Management System (2026):</strong> Full-stack Laravel + MySQL platform with role-based dashboards for admins, staff, and residents (dormihub.onrender.com).</li>
+        <li><strong>POS Computer Parts &amp; Services System (2025):</strong> Python &amp; PyQt desktop POS for hardware inventory, checkout transactions, and repair service tracking.</li>
+        <li><strong>Personal Portfolio OS (2026):</strong> Zero-dependency Nothing OS–inspired SPA with draggable windows, Glyph Matrix canvas, Essential Space search, and automated browser tests.</li>
+      </ul>
+    </div>
+  </section>
+
   <p id="interfaceStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
-  <script src="script.js?v=20261020-game"></script>
-  <script src="interface.js?v=20261020-game"></script>
+  <script src="portfolio-data.js?v=20261224-nothing3"></script>
+  <script src="audio.js?v=20261224-nothing3"></script>
+  <script src="glyph.js?v=20261224-nothing3"></script>
+  <script src="essential.js?v=20261224-nothing3"></script>
+  <script src="script.js?v=20261224-nothing3"></script>
+  <script src="snake.js?v=20261224-nothing3"></script>
+  <script src="arcade.js?v=20261224-nothing3"></script>
+  <script src="interface.js?v=20261224-nothing3"></script>
 </body>
 </html>

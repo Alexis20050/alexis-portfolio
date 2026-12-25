@@ -25,6 +25,8 @@ client and Chrome's DevTools protocol; no automation package is needed.
    ```powershell
    node --check script.js
    node --check interface.js
+   node --check snake.js
+   node tests/snake.test.cjs
    node tests/interface.browser.mjs
    git diff --check
    ```
@@ -42,6 +44,8 @@ repeated close/reopen, unchanged URLs, every application launcher, Home and skip
 controls, embedded email, JavaScript-disabled behavior, and the game in both its
 window and standalone page. Game checks cover all nine round outcomes, first to
 five, replay, preserved scores after minimize, and fresh state after close.
+Snake checks cover food placement, growth, direction changes, collisions, a full
+board, keyboard/touch controls, pause, game switching, and a saved personal best.
 Tests use the existing real assets and links; external demo uptime is not tested.
 
 ## Content and window lifecycle
@@ -61,3 +65,6 @@ visible and interactive; the application launcher and Home control stay availabl
 The Game buttons in the header and dock open the same managed application. Its
 controller in `script.js` is shared with `game.html`; window listeners are removed
 using the window's abort signal when it closes.
+Snake's rules and canvas controller live in `snake.js`. It shares the Game window
+through a second tab, pauses on focus/visibility changes, and stops its timer when
+the window closes. The local personal best uses `alexis-snake-best` in storage.
